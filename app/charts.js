@@ -1,8 +1,7 @@
 // Small SVG charts, drawn by hand: no library, no network, tiny first load.
 // barChart(series, opts) draws vertical bars; lineChart(series, opts) draws a
 // line with points. Both return an SVG string with labelled axes.
-
-const NS = 'http://www.w3.org/2000/svg';
+// (The SVG is inlined into the HTML page, so no xmlns attribute is needed.)
 
 function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -49,7 +48,7 @@ export function barChart(series, opts) {
   });
   const last = series[series.length - 1];
   const note = `<text x="${width - padR}" y="${padT + 2}" text-anchor="end" font-size="12" font-weight="600" fill="#12324f">${esc(last.year)}: ${esc(last.value)}${opts.unit ? ` ${esc(opts.unit)}` : ''}</text>`;
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.label || 'Bar chart')}" xmlns="${NS}">${grid}${bars}${labels}${note}</svg>`;
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.label || 'Bar chart')}">${grid}${bars}${labels}${note}</svg>`;
 }
 
 export function lineChart(series, opts) {
@@ -83,7 +82,7 @@ export function lineChart(series, opts) {
   });
   const last = series[series.length - 1];
   const note = `<text x="${width - padR}" y="${padT + 2}" text-anchor="end" font-size="12" font-weight="600" fill="#12324f">${esc(last.year)}: ${esc(last.value)}${opts.unit ? ` ${esc(opts.unit)}` : ''}</text>`;
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.label || 'Line chart')}" xmlns="${NS}">${grid}<polyline points="${points}" fill="none" stroke="${opts.color || '#0e7a6b'}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}${yearLabels}${note}</svg>`;
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.label || 'Line chart')}">${grid}<polyline points="${points}" fill="none" stroke="${opts.color || '#0e7a6b'}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}${yearLabels}${note}</svg>`;
 }
 
 export function shareBars(groups, opts) {
@@ -98,5 +97,5 @@ export function shareBars(groups, opts) {
     const w = ((width - padL - padR) * g.share) / 100;
     rows += `<text x="${padL - 10}" y="${y + 15}" text-anchor="end" font-size="12" fill="#12324f">${esc(g.group)}</text><rect x="${padL}" y="${y}" width="${w.toFixed(1)}" height="20" rx="3" fill="${opts.color || '#0e7a6b'}"/><text x="${padL + w + 8}" y="${y + 15}" font-size="12" font-weight="600" fill="#12324f">${g.share.toFixed(1)}%</text>`;
   });
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.label || 'Share chart')}" xmlns="${NS}">${rows}</svg>`;
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.label || 'Share chart')}">${rows}</svg>`;
 }
