@@ -1,0 +1,243 @@
+/* AmeriStat: a plain, readable statistics site. Deep navy, teal and amber on
+   warm paper; serif display headings, system sans for the figures. The layout
+   is one column on a phone and a wide centred column on a desktop. */
+
+:root {
+  --navy: #12324f;
+  --teal: #0e7a6b;
+  --amber: #c98a1b;
+  --rust: #b3402e;
+  --paper: #f7f5ef;
+  --card: #ffffff;
+  --ink: #1c2b38;
+  --muted: #5a6b7a;
+  --line: #dfe5e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.site-header nav a {
+  color: #cfe0ea;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.site-header nav a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--amber);
+}
+
+.site-header nav a:hover { color: #fff; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 28px 0 8px;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+
+.lede {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 62ch;
+}
+
+a { color: var(--teal); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 14px 16px 12px;
+  margin: 0;
+}
+
+.card:nth-child(4n+2) { border-top-color: var(--navy); }
+.card:nth-child(4n+3) { border-top-color: var(--amber); }
+.card:nth-child(4n+4) { border-top-color: var(--rust); }
+
+.card-label {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.card-value {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+.card-note { margin: 6px 0 0; font-size: 14px; }
+.card-source { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin: 0 0 24px;
+}
+
+.panel-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.panel-foot { margin: 14px 0 0; font-size: 14px; }
+
+.panel svg { display: block; width: 100%; height: auto; }
+
+.facts { margin: 0; display: grid; gap: 0; }
+.fact {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 1.4fr;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fact:last-child { border-bottom: 0; }
+.fact dt { font-weight: 600; color: var(--navy); }
+.fact dd { margin: 0; }
+.fact dd strong { display: block; font-size: 18px; color: var(--ink); }
+.fact dd span { font-size: 13px; color: var(--muted); }
+
+.ranked { margin: 0; padding-left: 22px; }
+.ranked li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ranked li:last-child { border-bottom: 0; }
+
+table { border-collapse: collapse; width: 100%; }
+.states th, .states td, .sources th, .sources td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.states th button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+}
+.states th button:hover { text-decoration: underline; }
+.states td:nth-child(n+2), .states th:nth-child(n+2) { text-align: right; }
+.states td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
+.states tbody tr:hover { background: #f2f6f7; }
+
+.search-label { font-weight: 600; color: var(--navy); }
+.search-label input {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 6px;
+  padding: 9px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.methods { margin: 0; padding-left: 20px; }
+.methods li { margin-bottom: 8px; }
+.muted { color: var(--muted); font-size: 13px; }
+
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.site-footer p { margin: 6px 0; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 27px; }
+  .card-value { font-size: 26px; }
+  .fact { grid-template-columns: 1fr; gap: 0; }
+  .panel { padding: 16px; }
+  main { padding: 4px 14px 32px; }
+  .states { display: block; overflow-x: auto; }
+  .site-header { padding: 12px 14px; }
+}
